@@ -163,6 +163,40 @@ section { padding: 75px 7%; }
 .section-head p {
   font-size: 13px;
   color: #888;
+  line-height: 1.7;
+}
+
+.category-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 35px;
+}
+
+.category-btn {
+  padding: 13px 25px;
+  border: 1px solid var(--dark);
+  background: white;
+  color: var(--dark);
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 1px;
+  border-radius: 3px;
+}
+
+.category-btn.active,
+.category-btn:hover {
+  background: var(--dark);
+  color: white;
+}
+
+.category-info {
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: -15px 0 28px;
 }
 
 .products {
@@ -189,15 +223,12 @@ section { padding: 75px 7%; }
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
-  gap: 8px;
-  color: #888;
   padding: 12px;
 }
 
 .photo .pants {
   width: 100%;
-  height: 210px;
+  height: 230px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -210,11 +241,6 @@ section { padding: 75px 7%; }
   height: auto;
   object-fit: contain;
   display: block;
-}
-
-.photo small {
-  font-size: 10px;
-  letter-spacing: 1px;
 }
 
 .product-info { padding: 18px; }
@@ -230,6 +256,13 @@ section { padding: 75px 7%; }
   margin-top: 10px;
 }
 
+.product .category-label {
+  font-size: 10px;
+  color: var(--brown);
+  letter-spacing: 1px;
+  margin-top: 7px;
+}
+
 .product label {
   font-size: 11px;
   color: #888;
@@ -238,7 +271,6 @@ section { padding: 75px 7%; }
   margin-bottom: 7px;
 }
 
-/* Quantity buttons */
 .quantity-control {
   display: flex;
   align-items: center;
@@ -279,31 +311,36 @@ section { padding: 75px 7%; }
 .cart-section { background: var(--cream); }
 
 .cart-box {
-  max-width: 680px;
+  max-width: 720px;
   margin: auto;
   background: white;
   padding: 30px;
 }
 
-.order-options {
-  display: flex;
-  gap: 22px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
+.cart-category {
+  margin-bottom: 22px;
 }
 
-.order-options label {
-  font-size: 13px;
-  cursor: pointer;
+.cart-category h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+  color: var(--brown);
 }
 
 .cart-row {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  padding: 14px 0;
+  padding: 12px 0;
   border-bottom: 1px solid #eee;
   font-size: 13px;
+}
+
+.cart-subtotal {
+  text-align: right;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 12px 0;
 }
 
 .total {
@@ -331,7 +368,7 @@ section { padding: 75px 7%; }
 .notice {
   font-size: 12px;
   color: #888;
-  line-height: 1.7;
+  line-height: 1.8;
   margin-top: 15px;
 }
 
@@ -392,7 +429,7 @@ footer p {
 
   .photo { height: 180px; }
 
-  .photo .pants { height: 135px; }
+  .photo .pants { height: 155px; }
 
   .product-info { padding: 12px; }
 
@@ -449,35 +486,46 @@ footer p {
 </div>
 
 <section id="products">
+
   <div class="section-head">
     <small>OUR COLLECTION</small>
     <h2>Shop Our Products</h2>
-    <p>Select your favourite colours and quantities.</p>
+    <p>Select a category, choose your favourite colours and quantities.</p>
   </div>
 
+  <div class="category-buttons">
+    <button
+      type="button"
+      class="category-btn active"
+      id="frillButton"
+      onclick="showCategory('frill')">
+      FRILL PANTS
+    </button>
+
+    <button
+      type="button"
+      class="category-btn"
+      id="plainButton"
+      onclick="showCategory('plain')">
+      PLAIN PANTS
+    </button>
+  </div>
+
+  <div class="category-info" id="categoryInfo"></div>
+
   <div class="products" id="productList"></div>
+
 </section>
 
 <section class="cart-section" id="order">
+
   <div class="section-head">
     <small>YOUR SELECTION</small>
-    <h2>Build Your Own Pack</h2>
-    <p>Mix different colours to create your order.</p>
+    <h2>Your Shopping Cart</h2>
+    <p>Frill Pants and Plain Pants quantities and prices are calculated separately.</p>
   </div>
 
   <div class="cart-box">
-
-    <div class="order-options">
-      <label>
-        <input type="radio" name="type" value="regular" checked onchange="updateCart()">
-        Regular (Minimum 10)
-      </label>
-
-      <label>
-        <input type="radio" name="type" value="wholesale" onchange="updateCart()">
-        Wholesale (Minimum 50)
-      </label>
-    </div>
 
     <div id="cartItems">No products selected yet.</div>
 
@@ -488,10 +536,12 @@ footer p {
     </button>
 
     <p class="notice" id="message">
-      Regular orders: Minimum 10 pieces. Wholesale orders: Minimum 50 pieces. Wholesale price is confirmed via WhatsApp.
+      Frill Pants minimum: 10 pieces. Plain Pants minimum: 12 pieces.
+      Prices are calculated separately for each category.
     </p>
 
   </div>
+
 </section>
 
 <section id="about">
@@ -515,69 +565,189 @@ footer p {
 
 <script>
 
+// PRODUCT DETAILS
+// Each photo has its own category and correct colour.
+
 const products = [
-  {name:"Baby Pants - Black", color:"Black"},
-  {name:"Baby Pants - Navy Blue", color:"Navy Blue"},
-  {name:"Baby Pants - Pink", color:"Pink"},
-  {name:"Baby Pants - Grey", color:"Grey"},
-  {name:"Baby Pants - Cream", color:"Cream"},
-  {name:"Baby Pants - Brown", color:"Brown"}
+  {
+    id: 1,
+    name: "Frill Pants - Pink",
+    color: "Pink",
+    category: "frill",
+    image: "product-1.jpeg"
+  },
+  {
+    id: 2,
+    name: "Frill Pants - Green",
+    color: "Green",
+    category: "frill",
+    image: "product-2.jpeg"
+  },
+  {
+    id: 3,
+    name: "Frill Pants - Navy Blue",
+    color: "Navy Blue",
+    category: "frill",
+    image: "product-3.jpeg"
+  },
+  {
+    id: 4,
+    name: "Plain Pants - Purple",
+    color: "Purple",
+    category: "plain",
+    image: "product-4.jpeg"
+  },
+  {
+    id: 5,
+    name: "Plain Pants - Pink",
+    color: "Pink",
+    category: "plain",
+    image: "product-5.jpeg"
+  },
+  {
+    id: 6,
+    name: "Plain Pants - Yellow",
+    color: "Yellow",
+    category: "plain",
+    image: "product-6.jpeg"
+  },
+  {
+    id: 7,
+    name: "Frill Pants - Orange",
+    color: "Orange",
+    category: "frill",
+    image: "product-7.jpeg"
+  }
 ];
 
 const quantities = Array(products.length).fill(0);
 
+let currentCategory = "frill";
+
 const list = document.getElementById("productList");
 
-products.forEach((p, i) => {
 
-  list.innerHTML += `
-    <article class="product">
+// CATEGORY PRICING
 
-      <div class="photo">
-        <div class="pants">
-          <img src="product-${i+1}.jpeg" alt="${p.name}">
+function getCategoryQuantity(category) {
+  return products.reduce((total, product, index) => {
+    return total +
+      (product.category === category ? quantities[index] : 0);
+  }, 0);
+}
+
+function getFrillPrice(quantity) {
+  if (quantity >= 500) return null;
+  if (quantity >= 100) return 70;
+  if (quantity >= 50) return 80;
+  if (quantity >= 10) return 95;
+  return 95;
+}
+
+function getPlainPrice(quantity) {
+  if (quantity >= 100) return 60;
+  if (quantity >= 50) return 70;
+  return 80;
+}
+
+
+// CATEGORY DISPLAY
+
+function showCategory(category) {
+
+  currentCategory = category;
+
+  document.getElementById("frillButton")
+    .classList.toggle("active", category === "frill");
+
+  document.getElementById("plainButton")
+    .classList.toggle("active", category === "plain");
+
+  const info = document.getElementById("categoryInfo");
+
+  if (category === "frill") {
+    info.innerHTML =
+      "Retail: Rs.95 | 50–99: Rs.80 | 100–499: Rs.70 | 500+: WhatsApp price";
+  } else {
+    info.innerHTML =
+      "Minimum 12 pieces | 12–49: Rs.80 | 50–99: Rs.70 | 100+: Rs.60";
+  }
+
+  renderProducts();
+}
+
+
+// PRODUCT DISPLAY
+
+function renderProducts() {
+
+  list.innerHTML = "";
+
+  products.forEach((p, i) => {
+
+    if (p.category !== currentCategory) return;
+
+    const retailPrice = p.category === "frill" ? 95 : 80;
+
+    list.innerHTML += `
+      <article class="product">
+
+        <div class="photo">
+          <div class="pants">
+            <img
+              src="${p.image}"
+              alt="${p.name}"
+              onerror="this.alt='Product image not available'; this.style.display='none';"
+            >
+          </div>
         </div>
-        <small>PRODUCT PHOTO</small>
-      </div>
 
-      <div class="product-info">
+        <div class="product-info">
 
-        <h3>${p.name}</h3>
+          <h3>${p.name}</h3>
 
-        <div class="price">Rs. 95 / piece</div>
+          <div class="category-label">
+            ${p.category === "frill" ? "FRILL PANTS" : "PLAIN PANTS"}
+          </div>
 
-        <label for="qty${i}">QUANTITY</label>
+          <div class="price">From Rs. ${retailPrice} / piece</div>
 
-        <div class="quantity-control">
+          <label for="qty${i}">QUANTITY</label>
 
-          <button
-            type="button"
-            aria-label="Decrease ${p.color} quantity"
-            onclick="changeQty(${i}, -1)">−</button>
+          <div class="quantity-control">
 
-          <input
-            class="qty"
-            id="qty${i}"
-            type="number"
-            inputmode="numeric"
-            min="0"
-            step="1"
-            value="0"
-            oninput="setQty(${i}, this.value)"
-          >
+            <button
+              type="button"
+              aria-label="Decrease ${p.color} quantity"
+              onclick="changeQty(${i}, -1)">−</button>
 
-          <button
-            type="button"
-            aria-label="Increase ${p.color} quantity"
-            onclick="changeQty(${i}, 1)">+</button>
+            <input
+              class="qty"
+              id="qty${i}"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              step="1"
+              value="${quantities[i]}"
+              oninput="setQty(${i}, this.value)"
+            >
+
+            <button
+              type="button"
+              aria-label="Increase ${p.color} quantity"
+              onclick="changeQty(${i}, 1)">+</button>
+
+          </div>
 
         </div>
+      </article>
+    `;
+  });
 
-      </div>
-    </article>
-  `;
+}
 
-});
+
+// QUANTITY CONTROLS
 
 function changeQty(i, amount) {
   setQty(i, quantities[i] + amount);
@@ -601,104 +771,262 @@ function setQty(i, value) {
   updateCart();
 }
 
+
+// CART DISPLAY
+
 function updateCart() {
 
-  const selectedType = document.querySelector(
-    'input[name="type"]:checked'
-  );
+  const frillCount = getCategoryQuantity("frill");
+  const plainCount = getCategoryQuantity("plain");
 
-  const type = selectedType ? selectedType.value : "regular";
-
-  const minimum = type === "regular" ? 10 : 50;
-
-  const count = quantities.reduce((a, b) => a + b, 0);
+  const totalCount = frillCount + plainCount;
 
   let html = "";
+  let grandTotal = 0;
+  let frillQuote = false;
 
-  products.forEach((p, i) => {
+  // FRILL CATEGORY
 
-    if (quantities[i] > 0) {
+  if (frillCount > 0) {
+
+    const frillPrice = getFrillPrice(frillCount);
+
+    html += `
+      <div class="cart-category">
+        <h3>FRILL PANTS (${frillCount} pieces)</h3>
+    `;
+
+    products.forEach((p, i) => {
+
+      if (p.category === "frill" && quantities[i] > 0) {
+
+        const lineTotal = frillPrice === null
+          ? "Price via WhatsApp"
+          : "Rs. " + (quantities[i] * frillPrice);
+
+        html += `
+          <div class="cart-row">
+            <span>${p.color} × ${quantities[i]}</span>
+            <span>${lineTotal}</span>
+          </div>
+        `;
+      }
+
+    });
+
+    if (frillPrice === null) {
+      frillQuote = true;
 
       html += `
-        <div class="cart-row">
-          <span>${p.color} × ${quantities[i]}</span>
-          <span>${
-            type === "regular"
-              ? "Rs. " + (quantities[i] * 95)
-              : quantities[i] + " pieces"
-          }</span>
+        <div class="cart-subtotal">
+          Price to be confirmed via WhatsApp
         </div>
       `;
 
+    } else {
+      const subtotal = frillCount * frillPrice;
+      grandTotal += subtotal;
+
+      html += `
+        <div class="cart-subtotal">
+          Frill Subtotal: Rs. ${subtotal}
+          (Rs. ${frillPrice} each)
+        </div>
+      `;
     }
 
-  });
+    html += `</div>`;
+  }
+
+
+  // PLAIN CATEGORY
+
+  if (plainCount > 0) {
+
+    const plainPrice = getPlainPrice(plainCount);
+    const subtotal = plainCount * plainPrice;
+
+    grandTotal += subtotal;
+
+    html += `
+      <div class="cart-category">
+        <h3>PLAIN PANTS (${plainCount} pieces)</h3>
+    `;
+
+    products.forEach((p, i) => {
+
+      if (p.category === "plain" && quantities[i] > 0) {
+
+        html += `
+          <div class="cart-row">
+            <span>${p.color} × ${quantities[i]}</span>
+            <span>Rs. ${quantities[i] * plainPrice}</span>
+          </div>
+        `;
+      }
+
+    });
+
+    html += `
+        <div class="cart-subtotal">
+          Plain Subtotal: Rs. ${subtotal}
+          (Rs. ${plainPrice} each)
+        </div>
+      </div>
+    `;
+  }
+
 
   document.getElementById("cartItems").innerHTML =
     html || "No products selected yet.";
 
   document.getElementById("total").textContent =
-    type === "regular"
-      ? "Total: Rs. " + (count * 95)
-      : "Total quantity: " + count + " pieces";
+    "Total: Rs. " + grandTotal +
+    (frillQuote ? " + Frill price to be confirmed" : "");
 
-  document.getElementById("message").textContent =
-    count < minimum
-      ? `Select at least ${minimum} pieces. Currently selected: ${count}.`
-      : type === "regular"
-        ? "Your regular order is ready!"
-        : "Wholesale price will be confirmed via WhatsApp.";
+
+  // ORDER VALIDATION MESSAGE
+
+  const messages = [];
+
+  if (frillCount > 0 && frillCount < 10) {
+    messages.push(
+      "Frill Pants minimum is 10. Currently selected: " + frillCount
+    );
+  }
+
+  if (plainCount > 0 && plainCount < 12) {
+    messages.push(
+      "Plain Pants minimum is 12. Currently selected: " + plainCount
+    );
+  }
+
+  if (totalCount === 0) {
+    messages.push("Please select your products.");
+  }
+
+  if (messages.length > 0) {
+    document.getElementById("message").textContent =
+      messages.join(" | ");
+  } else {
+    document.getElementById("message").textContent =
+      "Your order is ready! Prices are calculated separately for each category.";
+  }
+
 }
+
+
+// WHATSAPP ORDER
 
 function sendOrder() {
 
-  const selectedType = document.querySelector(
-    'input[name="type"]:checked'
-  );
+  const frillCount = getCategoryQuantity("frill");
+  const plainCount = getCategoryQuantity("plain");
 
-  const type = selectedType ? selectedType.value : "regular";
+  const totalCount = frillCount + plainCount;
 
-  const minimum = type === "regular" ? 10 : 50;
+  if (totalCount === 0) {
+    alert("Please select your products first.");
+    return;
+  }
 
-  const count = quantities.reduce((a, b) => a + b, 0);
+  if (frillCount > 0 && frillCount < 10) {
+    alert("Frill Pants minimum order is 10 pieces.");
+    return;
+  }
 
-  if (count < minimum) {
-    alert("Please select at least " + minimum + " pieces.");
+  if (plainCount > 0 && plainCount < 12) {
+    alert("Plain Pants minimum order is 12 pieces.");
     return;
   }
 
   let msg = "Hello ELORA Clothes! I would like to place an order.\n\n";
 
-  msg += "Order type: " +
-    (type === "regular" ? "Regular" : "Wholesale") + "\n\n";
+  let grandTotal = 0;
 
-  products.forEach((p, i) => {
 
-    if (quantities[i] > 0) {
-      msg += p.color + ": " + quantities[i] + " pieces\n";
+  // FRILL ORDER DETAILS
+
+  if (frillCount > 0) {
+
+    const frillPrice = getFrillPrice(frillCount);
+
+    msg += "FRILL PANTS\n";
+    msg += "Quantity: " + frillCount + " pieces\n";
+
+    products.forEach((p, i) => {
+
+      if (p.category === "frill" && quantities[i] > 0) {
+        msg += p.color + ": " + quantities[i] + " pieces\n";
+      }
+
+    });
+
+    if (frillPrice === null) {
+
+      msg += "Unit price: Please confirm via WhatsApp\n";
+      msg += "Subtotal: To be confirmed\n\n";
+
+    } else {
+
+      const subtotal = frillCount * frillPrice;
+      grandTotal += subtotal;
+
+      msg += "Unit price: Rs. " + frillPrice + "\n";
+      msg += "Frill Subtotal: Rs. " + subtotal + "\n\n";
     }
-
-  });
-
-  msg += "\nTotal quantity: " + count + " pieces";
-
-  if (type === "regular") {
-    msg += "\nTotal price: Rs. " + (count * 95);
-  } else {
-    msg += "\nPlease confirm wholesale price.";
   }
 
-  msg += "\n\nThank you!";
+
+  // PLAIN ORDER DETAILS
+
+  if (plainCount > 0) {
+
+    const plainPrice = getPlainPrice(plainCount);
+    const subtotal = plainCount * plainPrice;
+
+    grandTotal += subtotal;
+
+    msg += "PLAIN PANTS\n";
+    msg += "Quantity: " + plainCount + " pieces\n";
+
+    products.forEach((p, i) => {
+
+      if (p.category === "plain" && quantities[i] > 0) {
+        msg += p.color + ": " + quantities[i] + " pieces\n";
+      }
+
+    });
+
+    msg += "Unit price: Rs. " + plainPrice + "\n";
+    msg += "Plain Subtotal: Rs. " + subtotal + "\n\n";
+  }
+
+
+  msg += "TOTAL QUANTITY: " + totalCount + " pieces\n";
+  msg += "TOTAL CONFIRMED AMOUNT: Rs. " + grandTotal + "\n";
+
+  if (frillCount >= 500) {
+    msg += "Frill Pants price for 500+ pieces needs confirmation.\n";
+  }
+
+  msg += "\nThank you!";
+
 
   const phone = "94715704173";
 
   const whatsappURL =
-    "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+    "https://wa.me/" + phone +
+    "?text=" + encodeURIComponent(msg);
 
   window.open(whatsappURL, "_blank");
 
 }
 
+
+// INITIAL DISPLAY
+
+showCategory("frill");
 updateCart();
 
 </script>
