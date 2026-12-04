@@ -235,15 +235,45 @@ section { padding: 75px 7%; }
   color: #888;
   display: block;
   margin-top: 17px;
+  margin-bottom: 7px;
+}
+
+/* Quantity buttons */
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+}
+
+.quantity-control button {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border: 1px solid var(--dark);
+  background: var(--dark);
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+  border-radius: 3px;
+  touch-action: manipulation;
+}
+
+.quantity-control button:active {
+  background: var(--brown);
 }
 
 .qty {
+  flex: 1;
+  min-width: 0;
   width: 100%;
-  padding: 11px;
-  margin-top: 7px;
+  height: 43px;
+  padding: 8px;
   border: 1px solid #ddd;
   background: white;
-  font-size: 14px;
+  font-size: 16px;
+  text-align: center;
+  border-radius: 3px;
 }
 
 .cart-section { background: var(--cream); }
@@ -262,11 +292,15 @@ section { padding: 75px 7%; }
   margin-bottom: 24px;
 }
 
-.order-options label { font-size: 13px; }
+.order-options label {
+  font-size: 13px;
+  cursor: pointer;
+}
 
 .cart-row {
   display: flex;
   justify-content: space-between;
+  gap: 10px;
   padding: 14px 0;
   border-bottom: 1px solid #eee;
   font-size: 13px;
@@ -289,6 +323,7 @@ section { padding: 75px 7%; }
   letter-spacing: 1px;
   font-size: 13px;
   cursor: pointer;
+  border-radius: 3px;
 }
 
 .whatsapp:hover { background: #176b40; }
@@ -338,8 +373,8 @@ footer p {
   .logo { font-size: 23px; }
 
   nav {
-    gap: 13px;
-    font-size: 11px;
+    gap: 10px;
+    font-size: 10px;
   }
 
   .hero { min-height: 390px; }
@@ -366,6 +401,18 @@ footer p {
   .cart-box { padding: 20px; }
 
   .section-head h2 { font-size: 27px; }
+
+  .quantity-control { gap: 4px; }
+
+  .quantity-control button {
+    width: 34px;
+    height: 42px;
+  }
+
+  .qty {
+    padding: 5px 2px;
+    font-size: 16px;
+  }
 }
 </style>
 </head>
@@ -436,7 +483,7 @@ footer p {
 
     <div class="total" id="total">Total: Rs. 0</div>
 
-    <button class="whatsapp" onclick="sendOrder()">
+    <button class="whatsapp" type="button" onclick="sendOrder()">
       ORDER VIA WHATSAPP
     </button>
 
@@ -501,15 +548,30 @@ products.forEach((p, i) => {
 
         <label for="qty${i}">QUANTITY</label>
 
-        <input
-          class="qty"
-          id="qty${i}"
-          type="number"
-          min="0"
-          step="1"
-          value="0"
-          onchange="setQty(${i}, this.value)"
-        >
+        <div class="quantity-control">
+
+          <button
+            type="button"
+            aria-label="Decrease ${p.color} quantity"
+            onclick="changeQty(${i}, -1)">−</button>
+
+          <input
+            class="qty"
+            id="qty${i}"
+            type="number"
+            inputmode="numeric"
+            min="0"
+            step="1"
+            value="0"
+            oninput="setQty(${i}, this.value)"
+          >
+
+          <button
+            type="button"
+            aria-label="Increase ${p.color} quantity"
+            onclick="changeQty(${i}, 1)">+</button>
+
+        </div>
 
       </div>
     </article>
@@ -517,18 +579,35 @@ products.forEach((p, i) => {
 
 });
 
+function changeQty(i, amount) {
+  setQty(i, quantities[i] + amount);
+}
+
 function setQty(i, value) {
 
-  quantities[i] = Math.max(0, Math.floor(Number(value) || 0));
+  const newValue = Math.max(
+    0,
+    Math.floor(Number(value) || 0)
+  );
 
-  document.getElementById("qty" + i).value = quantities[i];
+  quantities[i] = newValue;
+
+  const input = document.getElementById("qty" + i);
+
+  if (input && input.value !== String(newValue)) {
+    input.value = newValue;
+  }
 
   updateCart();
 }
 
 function updateCart() {
 
-  const type = document.querySelector('input[name="type"]:checked').value;
+  const selectedType = document.querySelector(
+    'input[name="type"]:checked'
+  );
+
+  const type = selectedType ? selectedType.value : "regular";
 
   const minimum = type === "regular" ? 10 : 50;
 
@@ -543,7 +622,11 @@ function updateCart() {
       html += `
         <div class="cart-row">
           <span>${p.color} × ${quantities[i]}</span>
-          <span>Rs. ${quantities[i] * 95}</span>
+          <span>${
+            type === "regular"
+              ? "Rs. " + (quantities[i] * 95)
+              : quantities[i] + " pieces"
+          }</span>
         </div>
       `;
 
@@ -569,7 +652,11 @@ function updateCart() {
 
 function sendOrder() {
 
-  const type = document.querySelector('input[name="type"]:checked').value;
+  const selectedType = document.querySelector(
+    'input[name="type"]:checked'
+  );
+
+  const type = selectedType ? selectedType.value : "regular";
 
   const minimum = type === "regular" ? 10 : 50;
 
@@ -582,7 +669,8 @@ function sendOrder() {
 
   let msg = "Hello ELORA Clothes! I would like to place an order.\n\n";
 
-  msg += "Order type: " + (type === "regular" ? "Regular" : "Wholesale") + "\n";
+  msg += "Order type: " +
+    (type === "regular" ? "Regular" : "Wholesale") + "\n\n";
 
   products.forEach((p, i) => {
 
@@ -604,15 +692,10 @@ function sendOrder() {
 
   const phone = "94715704173";
 
-  if (phone === "YOUR_WHATSAPP_NUMBER") {
-    alert("WhatsApp number is not added yet. We will add it before launch.");
-    return;
-  }
+  const whatsappURL =
+    "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
 
-  window.open(
-    "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg),
-    "_blank"
-  );
+  window.open(whatsappURL, "_blank");
 
 }
 
