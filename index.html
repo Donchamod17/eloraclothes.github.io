@@ -450,7 +450,7 @@ html[data-theme="dark"] .fabric-main-btn.active,html[data-theme="dark"] .fabric-
     <div class="checkout-box">
       <h3>Customer & delivery details</h3>
       <form class="checkout-form" id="checkoutForm" onsubmit="return false;">
-        <div class="form-field"><label for="customerName">YOUR NAME *</label><input id="customerName" type="text" autocomplete="name" placeholder="Your full name" required></div>
+        <div class="form-field"><label for="customerName">NAME *</label><input id="customerName" type="text" autocomplete="name" placeholder="Your full name" required></div>
         <div class="form-field"><label for="customerPhone">MOBILE NUMBER *</label><input id="customerPhone" type="tel" autocomplete="tel" placeholder="07XXXXXXXX" required></div>
         <div class="form-field full"><label for="customerAddress">FULL DELIVERY ADDRESS *</label><textarea id="customerAddress" autocomplete="street-address" placeholder="House number, street and address" required></textarea></div>
         <div class="form-field"><label for="customerTown">NEAREST TOWN *</label><input id="customerTown" type="text" placeholder="Nearest town" required></div>
@@ -496,7 +496,7 @@ html[data-theme="dark"] .fabric-main-btn.active,html[data-theme="dark"] .fabric-
       <div class="summary-total" id="wholesaleCartTotal"></div>
     </div>
     <form class="wholesale-form" id="wholesaleForm" onsubmit="return false;">
-      <div class="form-field"><label for="whName">YOUR NAME *</label><input id="whName" type="text" autocomplete="name" placeholder="Your full name" required></div>
+      <div class="form-field"><label for="whName">NAME *</label><input id="whName" type="text" autocomplete="name" placeholder="Your full name" required></div>
       <div class="form-field"><label for="whShop">SHOP NAME (OPTIONAL)</label><input id="whShop" type="text" placeholder="Shop name"></div>
       <div class="form-field"><label for="whPhone">MOBILE NUMBER *</label><input id="whPhone" type="tel" autocomplete="tel" placeholder="07XXXXXXXX" required></div>
       <div class="form-field full"><label for="whAddress">FULL DELIVERY ADDRESS *</label><textarea id="whAddress" autocomplete="street-address" placeholder="House number, street and address" required></textarea></div>
@@ -976,7 +976,7 @@ function sendWholesaleEnquiry(){
   const orderId="ELVO-WH"+Date.now().toString().slice(-8);
   let msg="Hello ELVO Baby & Kids! I would like to place a WHOLESALE ORDER.\n";
   msg+="Order ID: "+orderId+"\n\nCUSTOMER DETAILS\n";
-  msg+="Your Name: "+name+"\n";
+  msg+="Name: "+name+"\n";
   if(shop)msg+="Shop Name: "+shop+"\n";
   msg+="Mobile Number: "+phone+"\n";
   msg+="Full Delivery Address: "+address+"\n";
