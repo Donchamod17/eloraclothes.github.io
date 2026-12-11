@@ -1,3 +1,89 @@
 {
-  "products": []
+  "products": [
+    {
+      "id": "plain-printed-design-1--brown",
+      "name": "Plain Pants – Design_1 – Brown Thread",
+      "type": "Plain",
+      "fabricGroup": "Printed",
+      "fabricKey": "printed:design_1",
+      "fabricLabel": "",
+      "designKey": "Design_1",
+      "designLabel": "Design_1",
+      "threadColor": "Brown",
+      "image": "images/Plain_Printed_Design_1__Brown.webp",
+      "sizes": [
+        "3 Months – 1 Year",
+        "1 Year – 2 Years",
+        "2 Years – 5 Years"
+      ]
+    },
+    {
+      "id": "plain-printed-design-1--green",
+      "name": "Plain Pants – Design_1 – Green Thread",
+      "type": "Plain",
+      "fabricGroup": "Printed",
+      "fabricKey": "printed:design_1",
+      "fabricLabel": "",
+      "designKey": "Design_1",
+      "designLabel": "Design_1",
+      "threadColor": "Green",
+      "image": "images/Plain_Printed_Design_1__Green.webp",
+      "sizes": [
+        "3 Months – 1 Year",
+        "1 Year – 2 Years",
+        "2 Years – 5 Years"
+      ]
+    },
+    {
+      "id": "plain-printed-design-1--orange",
+      "name": "Plain Pants – Design_1 – Orange Thread",
+      "type": "Plain",
+      "fabricGroup": "Printed",
+      "fabricKey": "printed:design_1",
+      "fabricLabel": "",
+      "designKey": "Design_1",
+      "designLabel": "Design_1",
+      "threadColor": "Orange",
+      "image": "images/Plain_Printed_Design_1__Orange.webp",
+      "sizes": [
+        "3 Months – 1 Year",
+        "1 Year – 2 Years",
+        "2 Years – 5 Years"
+      ]
+    },
+    {
+      "id": "plain-printed-design-1--pink",
+      "name": "Plain Pants – Design_1 – Pink Thread",
+      "type": "Plain",
+      "fabricGroup": "Printed",
+      "fabricKey": "printed:design_1",
+      "fabricLabel": "",
+      "designKey": "Design_1",
+      "designLabel": "Design_1",
+      "threadColor": "Pink",
+      "image": "images/Plain_Printed_Design_1__Pink.webp",
+      "sizes": [
+        "3 Months – 1 Year",
+        "1 Year – 2 Years",
+        "2 Years – 5 Years"
+      ]
+    },
+    {
+      "id": "plain-printed-design-1--purple",
+      "name": "Plain Pants – Design_1 – Purple Thread",
+      "type": "Plain",
+      "fabricGroup": "Printed",
+      "fabricKey": "printed:design_1",
+      "fabricLabel": "",
+      "designKey": "Design_1",
+      "designLabel": "Design_1",
+      "threadColor": "Purple",
+      "image": "images/Plain_Printed_Design_1__Purple.webp",
+      "sizes": [
+        "3 Months – 1 Year",
+        "1 Year – 2 Years",
+        "2 Years – 5 Years"
+      ]
+    }
+  ]
 }
