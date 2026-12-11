@@ -86,4 +86,22 @@
       ]
     }
   ]
-}
+},
+
+    {
+      "id": "plain-solid-pink--pink",
+      "name": "Plain Pants – Solid Pink – Pink Thread",
+      "type": "Plain",
+      "fabricGroup": "Solid",
+      "fabricKey": "solid:pink",
+      "fabricLabel": "Pink",
+      "designKey": "",
+      "designLabel": "",
+      "threadColor": "Pink",
+      "image": "Plain_Solid_Pink__Pink.webp",
+      "sizes": [
+        "3 Months – 1 Year",
+        "1 Year – 2 Years",
+        "2 Years – 5 Years"
+      ]
+    }
