@@ -1,3 +1,4 @@
+
 {
   "products": [
     {
@@ -84,10 +85,7 @@
         "1 Year – 2 Years",
         "2 Years – 5 Years"
       ]
-    }
-  ]
-},
-
+    },
     {
       "id": "plain-solid-pink--pink",
       "name": "Plain Pants – Solid Pink – Pink Thread",
@@ -105,3 +103,5 @@
         "2 Years – 5 Years"
       ]
     }
+  ]
+}
