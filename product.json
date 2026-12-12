@@ -2,6 +2,56 @@
 {
   "products": [
     {
+      "id": "plain-solid-blue-red",
+      "name": "Plain Pants – Blue Fabric – Red Thread",
+      "type": "Plain",
+      "fabricGroup": "Solid Colour",
+      "fabricLabel": "Blue",
+      "threadColor": "Red",
+      "image": "Blue_Fabric_Red_Thread.webp"
+    },
+    {
+      "id": "plain-solid-blue-white",
+      "name": "Plain Pants – Blue Fabric – White Thread",
+      "type": "Plain",
+      "fabricGroup": "Solid Colour",
+      "fabricLabel": "Blue",
+      "threadColor": "White",
+      "image": "Blue_Fabric_White_Thread.webp"
+    },
+    {
+      "id": "plain-solid-blue-black",
+      "name": "Plain Pants – Blue Fabric – Black Thread",
+      "type": "Plain",
+      "fabricGroup": "Solid Colour",
+      "fabricLabel": "Blue",
+      "threadColor": "Black",
+      "image": "Blue_Fabric_Black_Thread.webp"
+    },
+    {
+      "id": "plain-solid-blue-yellow",
+      "name": "Plain Pants – Blue Fabric – Yellow Thread",
+      "type": "Plain",
+      "fabricGroup": "Solid Colour",
+      "fabricLabel": "Blue",
+      "threadColor": "Yellow",
+      "image": "Blue_Fabric_Yellow_Thread.webp"
+    },
+    {
+      "id": "plain-solid-blue-pink",
+      "name": "Plain Pants – Blue Fabric – Pink Thread",
+      "type": "Plain",
+      "fabricGroup": "Solid Colour",
+      "fabricLabel": "Blue",
+      "threadColor": "Pink",
+      "image": "Blue_Fabric_Pink_Thread.webp"
+    }
+  ]
+},
+
+{
+  "products": [
+    {
       "id": "plain-printed-design-1--brown",
       "name": "Plain Pants – Design_1 – Brown Thread",
       "type": "Plain",
